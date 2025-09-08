@@ -1,5 +1,5 @@
 export class EmployeeModel {
-  empId: number ;
+  empId: number | null = null;
   name: string;
   city: string;
   state: string;
@@ -13,7 +13,6 @@ export class EmployeeModel {
     this.city = '';
     this.contactNo = '';
     this.emailId = '';
-    this.empId = 1 ;
     this.name = '';
     this.state = '';
     this.pinCode = '';

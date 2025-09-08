@@ -17,9 +17,9 @@
               <th>Action</th>
             </tr>
           <tbody>
-            @for (item of employeeList; track $index){
-              <tr>
-                <td>{{$index + 1}}</td>
+           
+              <tr  *ngFor = "let item of employeeList; let i = index">
+                <td>{{i + 1}}</td>
                 <td>{{item.name}}</td>
                 <td>{{item.contactNo}}</td>
                 <td>{{item.emailId}}</td>
@@ -29,7 +29,7 @@
                   <button class="btn btn-danger " (click)="onDelete(item.empId)">Delete</button>
                 </td>
               </tr>
-            }
+
           </tbody>
         </table>
         </div>
@@ -98,13 +98,29 @@
           <div class="col-6 text-center">
              <button class="btn btn-secondary" type="button" (click)="reset()">Reset</button>
           </div>
-          <div class="col-6 text-center">
-            @if(employeeForm.controls['empId'].value == '1'){
-              <button type="button" class="btn btn-success" [disabled]="employeeForm.invalid" (click)="onSave()">Save Employee</button>
-            }@else {
-              <button type="button" class="btn btn-warning" [disabled]="employeeForm.invalid" (click)="onUpdate()">Update Employee</button>
-            }
-         </div>
+       <div class="col-6 text-center">
+  <!-- Save button -->
+  <button *ngIf="!employeeForm.controls['empId'].value"
+          type="button"
+          class="btn btn-success"
+          [disabled]="employeeForm.invalid"
+          (click)="onSave()">
+    Save Employee
+  </button>
+
+  <!-- Update button -->
+  <button *ngIf="employeeForm.controls['empId'].value"
+          type="button"
+          class="btn btn-warning"
+          [disabled]="employeeForm.invalid"
+          (click)="onUpdate()">
+    Update Employee
+  </button>
+</div>
+
+
+
+
         </div>
       </form>
     </div>
